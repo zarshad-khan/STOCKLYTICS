@@ -1,56 +1,288 @@
-# STOCKLYTICS — Intelligent Inventory & Supply Chain Analytics System
-Data Structures · IST Islamabad · Zarshad Khan, Imtiaz Hussain, Saad Awan
+# STOCKLYTICS
+### Intelligent Inventory & Supply Chain Analytics System
 
-**C++ backend** (manual linked lists) + **Python / CustomTkinter GUI** (charts via Matplotlib + Pandas).
+**Data Structures Semester Project | Institute of Space Technology (IST), Islamabad**
 
-| Data structure | File | Used for |
+**Developed by:**
+- Zarshad Khan
+- Imtiaz Hussain
+- Saad Awan
+
+---
+
+## 1. Project Overview
+
+STOCKLYTICS is an intelligent inventory and supply chain management system designed to simplify product management, supplier tracking, stock transactions, and inventory analysis.
+
+The system combines a **C++ backend** with a **Python-based graphical user interface (GUI)**. Its core operations demonstrate the practical implementation of fundamental data structures, particularly linked lists, in a real-world inventory management scenario.
+
+The application also provides interactive dashboards, inventory reports, stock monitoring, and data visualization to support better inventory management and decision-making.
+
+## 2. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | C++ (C++17) |
+| Frontend / GUI | Python, CustomTkinter |
+| Data Structures | Singly, Doubly, and Circular Linked Lists |
+| Data Analysis | Pandas |
+| Data Visualization | Matplotlib |
+| Data Storage | TSV (Tab-Separated Values) |
+| Communication | Python subprocess and line-based commands |
+| Development Environment | Visual Studio Code |
+
+## 3. Data Structures Implementation
+
+A major objective of STOCKLYTICS is to demonstrate how data structures can solve practical inventory management problems.
+
+| Data Structure | Implementation | Application |
 |---|---|---|
-| Singly linked list   | `backend/main.cpp` (Part 2)   | Products |
-| Doubly linked list   | `backend/main.cpp` (Part 3)   | Stock transaction history (forward / backward view) |
-| Circular linked list | `backend/main.cpp` (Part 4) | Suppliers (last node → first node, "Next supplier ▶") |
-| Stack (optional)     | `ACTIVITY` in `backend/main.cpp` | Recent-actions feed |
+| Singly Linked List | C++ | Product management |
+| Doubly Linked List | C++ | Stock transaction history and forward/backward traversal |
+| Circular Linked List | C++ | Supplier management and circular navigation |
+| Stack | Only if implemented in the current source | Recent activity management |
 
-## For the teacher: the linked-list code (pure C++, ONE file)
-Everything is in `backend/main.cpp` (no header files), in clearly marked parts:
-Part 1 records · Part 2 singly linked list · Part 3 doubly linked list · Part 4 circular linked list ·
-Part 5 console demo · Part 6 engine for the GUI.
-Each list uses plain `struct` nodes + pointers with add / search / update / delete / display.
-Console demo (no GUI): `g++ backend/main.cpp -o demo` then `demo --demo`
+### Implementation Details
 
-## Requirements (one-time)
-1. **Python 3.9+** (tick "Add to PATH" while installing; on Linux also `sudo apt install python3-tk`)
-2. **A C++ compiler** – on Windows install MinGW-w64 / MSYS2 (`g++`) and add it to PATH.
-   Check with `g++ --version` in the VS Code terminal.
-3. Python packages:
-   ```
-   pip install -r requirements.txt
-   ```
+All primary linked-list implementations are written in C++ using structures (`struct`), pointers, and dynamic memory management.
 
-## Run
-Open the folder in VS Code, then in the terminal:
+The implementation supports operations such as:
+- Insertion
+- Searching
+- Updating
+- Deletion
+- Traversal and display
+
+### Source Code Organization
+
+The main C++ implementation is located in:
+
+`backend/main.cpp`
+
+The source code is organized into clearly marked sections:
+
+1. Part 1 – Data Records
+2. Part 2 – Singly Linked List
+3. Part 3 – Doubly Linked List
+4. Part 4 – Circular Linked List
+5. Part 5 – Console Demonstration
+6. Part 6 – Backend Engine for GUI Integration
+
+This organization makes it easier to understand, test, and demonstrate the underlying data structures.
+
+## 4. Key Features
+
+### Dashboard
+- Total inventory overview
+- Key inventory performance indicators
+- Inventory value by category
+- Stock-in and stock-out trends
+- Inventory health visualization
+- Recent activity overview
+
+### Product Management
+- Add new products
+- View product records
+- Update product information
+- Delete products
+- Search products
+
+### Supplier Management
+- Add and manage suppliers
+- View supplier records
+- Update and delete supplier information
+- Circular navigation between suppliers
+
+### Stock Management
+- Record stock-in transactions
+- Record stock-out transactions
+- Validate product quantities
+- Prevent stock-out operations when available stock is insufficient
+- Maintain transaction history
+
+### Reorder Management
+- Identify products requiring replenishment
+- Monitor reorder levels
+- Display suggested reorder quantities
+
+### Reports and Analytics
+- Generate inventory reports
+- Analyze inventory information
+- Visualize data through charts
+- Export reports to CSV
+
+## 5. System Architecture
+
+STOCKLYTICS follows a two-layer application architecture.
+
+**Frontend – Python / CustomTkinter**
+
+The graphical interface allows users to interact with the system through dashboards, forms, tables, reports, and visualizations.
+
+**Backend – C++**
+
+The backend processes inventory commands and performs the core data structure operations.
+
+**Communication Flow**
+
+1. The Python application launches the compiled C++ backend as a child process.
+2. Python sends commands to the backend through standard input.
+3. The backend processes the requested operation using the relevant data structure.
+4. The C++ engine returns operation results through standard output.
+5. Python receives the response and updates the graphical interface.
+
+The command-processing logic is implemented in `Inventory::handle()` inside `backend/main.cpp`.
+
+## 6. Project Structure
+
+```text
+STOCKLYTICS/
+│
+├── backend/
+│   └── main.cpp
+│
+├── data/
+│   └── Local application data (generated at runtime)
+│
+├── main.py
+├── backend_client.py
+├── build_backend.bat
+├── requirements.txt
+├── run.bat
+├── run.sh
+├── README.md
+└── .gitignore
 ```
+
+## 7. System Requirements
+
+Before running STOCKLYTICS, ensure that the following software is installed:
+
+- Python 3.9 or later
+- A C++17-compatible compiler (G++ recommended)
+- Visual Studio Code (recommended)
+- Required Python packages
+
+### Install a C++ Compiler
+
+On Windows, install MinGW-w64 or MSYS2 and configure G++ in your system PATH.
+
+Verify the installation:
+
+```bash
+g++ --version
+```
+
+### Install Python Dependencies
+
+Open the project directory in the terminal and run:
+
+```bash
+pip install -r requirements.txt
+```
+
+## 8. Installation and Execution
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/zarshad-khan/STOCKLYTICS.git
+```
+
+### Step 2: Open the Project
+
+```bash
+cd STOCKLYTICS
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Run the Application
+
+```bash
 python main.py
 ```
-(or double-click `run.bat`). The first launch **automatically compiles** the C++ backend
-(`backend/stockbackend.exe`) and creates sample data. Nothing else is needed.
-If compile fails, run `build_backend.bat` (or `g++ -std=c++17 -O2 backend/main.cpp -o backend/stockbackend.exe`) to see the error.
 
-## How GUI and backend connect
-`main.py` starts `stockbackend.exe` as a child process and sends one command per line
-(e.g. `PRODUCT_ADD<TAB>P001<TAB>...`); the C++ engine runs the linked-list operation, replies `OK/ERR` + rows + `END`,
-and the GUI refreshes the table. All commands live in `Inventory::handle()` in `backend/main.cpp`.
+Alternatively, on Windows, run:
 
-## Features
-Dashboard (KPIs, value-by-category, stock-in/out trend, health donut, recent activity) · Products CRUD + search ·
-Suppliers CRUD + circular navigation · Stock-in/out with validation (insufficient stock, bad quantity, duplicate IDs,
-missing records) · Reorder list with suggested quantities · Reports with CSV export.
+```bash
+run.bat
+```
 
-## Data & reset
-Records persist in `data/*.tsv`. Delete the `data` folder to reset to the sample data.
+The application is designed to compile the C++ backend automatically on its first launch and initialize sample data if that functionality is enabled in the application code.
 
-## Test cases to demo
-- Add product with existing ID → "already exists" · quantity `-5` or `abc` → validation error
-- Stock Out more than available → "Insufficient stock"
-- Delete from an empty list / missing ID → clear message
-- Stock Out until quantity ≤ reorder level → item appears on Reorder page and Dashboard
-- Suppliers → "Next supplier ▶" repeatedly wraps from the last supplier to the first
+### Manual Backend Compilation
+
+If automatic compilation fails, use:
+
+```bash
+g++ -std=c++17 -O2 backend/main.cpp -o backend/stockbackend.exe
+```
+
+You can also execute the provided build script:
+
+```bash
+build_backend.bat
+```
+
+## 9. Data Storage and Management
+
+The application stores its local records in TSV (Tab-Separated Values) files under the `data/` directory.
+
+These files support persistent storage of:
+- Products
+- Suppliers
+- Transactions
+- Activity records
+
+Local application records are kept separate from the public source-code repository.
+
+If automatic sample-data initialization is supported, deleting the local data files can be used to reset the application.
+
+## 10. Testing and Demonstration Scenarios
+
+The following scenarios can be used to demonstrate system functionality and input validation.
+
+| Test Scenario | Expected Result |
+|---|---|
+| Add a product with an existing ID | Duplicate ID validation message |
+| Enter a negative quantity | Quantity validation error |
+| Enter non-numeric quantity | Invalid input message |
+| Stock out more than available quantity | Insufficient stock message |
+| Search for a missing product | Appropriate not-found message |
+| Delete a missing record | Clear error or not-found message |
+| Stock reaches reorder level | Product appears in reorder list |
+| Navigate beyond the last supplier | Circular navigation returns to the first supplier |
+
+## 11. Academic Objectives
+
+This project demonstrates the practical application of data structures and programming concepts in software development.
+
+The primary learning objectives include:
+
+- Understanding linked-list operations and pointer manipulation.
+- Implementing dynamic data structures in C++.
+- Applying singly, doubly, and circular linked lists to real-world problems.
+- Integrating a C++ backend with a Python GUI.
+- Developing an interactive desktop application.
+- Applying basic inventory analytics and data visualization.
+- Practicing modular programming, testing, and debugging.
+
+## 12. Project Information
+
+| Detail | Information |
+|---|---|
+| Project Name | STOCKLYTICS |
+| Project Type | Data Structures Semester Project |
+| Institution | Institute of Space Technology (IST), Islamabad |
+| Backend Language | C++ |
+| GUI Language | Python |
+| Repository | https://github.com/zarshad-khan/STOCKLYTICS |
+
+---
+
+**STOCKLYTICS — Smarter Inventory Management Through Data Structures and Analytics.**
