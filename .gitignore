@@ -1,0 +1,15 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+*.exe
+*.o
+*.obj
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Do not publish local inventory records
+data/*.tsv
